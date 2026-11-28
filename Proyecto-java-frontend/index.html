@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inicio - Sistema de reservas</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <!-- Contenedor donde se inyecta la barra superior compartida -->
+  <header id="barra-superior"></header>
+
+  <div class="contenedor-principal">
+    <div class="tarjeta">
+      <h1>Menu principal</h1>
+      <!-- Muestra el saludo personalizado con nombre y rol del usuario autenticado -->
+      <p id="saludo-usuario"></p>
+
+      <!-- Contenedor para alertas o mensajes de error de rol -->
+      <div id="mensaje-menu"></div>
+
+      <!-- Contenedor dinamico donde se insertan los botones segun el perfil -->
+      <div id="contenedor-opciones-menu"></div>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/index.js"></script>
+</body>
+</html>

@@ -1,0 +1,353 @@
+/* Estilos generales del sistema de reservas */
+
+/* Ajuste global del modelo de caja para mantener dimensiones uniformes */
+* {
+  box-sizing: border-box;
+}
+
+/* Configuracion base del documento y paleta de colores neutros */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #f4f6f8;
+  color: #333333;
+}
+
+/* Contenedor centrado para las vistas principales del sistema */
+.contenedor-principal {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* Barra de navegacion superior para pantallas privadas */
+.barra-navegacion {
+  background-color: #2c3e50;
+  color: #ffffff;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.barra-navegacion a {
+  color: #ffffff;
+  text-decoration: none;
+  margin-right: 12px;
+  font-weight: bold;
+}
+
+.barra-navegacion a:hover {
+  text-decoration: underline;
+}
+
+.barra-navegacion .enlaces-navegacion {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Tarjetas contenedoras de formularios, listados y paneles */
+.tarjeta {
+  background-color: #ffffff;
+  border: 1px solid #dddddd;
+  border-radius: 6px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+h1, h2, h3 {
+  margin-top: 0;
+}
+
+/* Clase utilitaria para ocultar secciones dinamicas hasta validar el rol */
+.oculto {
+  display: none;
+}
+
+/* Estructura y campos de entrada de los formularios */
+.grupo-formulario {
+  margin-bottom: 12px;
+}
+
+.grupo-formulario label {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: bold;
+}
+
+.grupo-formulario input,
+.grupo-formulario select,
+.grupo-formulario textarea {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #cccccc;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+.grupo-formulario textarea {
+  resize: vertical;
+  min-height: 70px;
+}
+
+/* Estilos unificados para botones y enlaces con apariencia de boton */
+button,
+.boton {
+  display: inline-block;
+  background-color: #2980b9;
+  color: #ffffff;
+  border: none;
+  padding: 10px 14px;
+  cursor: pointer;
+  border-radius: 4px;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+button:hover,
+.boton:hover {
+  background-color: #2471a3;
+}
+
+.boton-secundario {
+  background-color: #7f8c8d;
+}
+
+.boton-secundario:hover {
+  background-color: #707b7c;
+}
+
+.boton-peligro {
+  background-color: #c0392b;
+}
+
+.boton-peligro:hover {
+  background-color: #a93226;
+}
+
+.boton-exito {
+  background-color: #27ae60;
+}
+
+.boton-exito:hover {
+  background-color: #1e8449;
+}
+
+/* Alertas visuales para notificaciones de error, exito e informacion */
+.mensaje {
+  padding: 10px;
+  border-radius: 4px;
+  margin: 10px 0;
+}
+
+.mensaje-error {
+  background-color: #fdecea;
+  color: #b00020;
+  border: 1px solid #f5c2c7;
+}
+
+.mensaje-exito {
+  background-color: #e8f8f0;
+  color: #1e7e34;
+  border: 1px solid #b7e4c7;
+}
+
+.mensaje-informacion {
+  background-color: #eef5ff;
+  color: #1a5276;
+  border: 1px solid #cce0ff;
+}
+
+/* Tablas para visualizacion de reservas */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+th, td {
+  border: 1px solid #dddddd;
+  padding: 8px;
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  background-color: #ecf0f1;
+}
+
+/* Cuadricula adaptable de tarjetas para catalogos de negocios y servicios */
+.lista-tarjetas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+}
+
+.item-tarjeta {
+  background-color: #ffffff;
+  border: 1px solid #dddddd;
+  border-radius: 6px;
+  padding: 12px;
+}
+
+.item-tarjeta p {
+  margin: 4px 0;
+}
+
+/* Etiquetas de color segun el estado de cada reserva */
+.estado-reserva {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-weight: bold;
+  font-size: 13px;
+}
+
+.estado-pendiente {
+  background-color: #fff3cd;
+  color: #856404;
+}
+
+.estado-confirmada {
+  background-color: #d4edda;
+  color: #155724;
+}
+
+.estado-cancelada {
+  background-color: #f8d7da;
+  color: #721c24;
+}
+
+/* Contenedor flexible para agrupar botones de accion */
+.acciones-reserva {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* Contenedor centrado exclusivo para las pantallas de login y registro */
+.contenedor-acceso {
+  max-width: 420px;
+  margin: 40px auto;
+  padding: 20px;
+}
+
+.enlace-simple {
+  margin-top: 12px;
+  display: block;
+}
+
+/* Reglas adaptables para dispositivos moviles */
+@media (max-width: 600px) {
+  .contenedor-principal {
+    padding: 12px;
+  }
+
+  .barra-navegacion {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  table, thead, tbody, th, td, tr {
+    display: block;
+  }
+
+  thead {
+    display: none;
+  }
+
+  tr {
+    margin-bottom: 10px;
+    border: 1px solid #dddddd;
+    border-radius: 4px;
+    padding: 8px;
+    background-color: #ffffff;
+  }
+
+  td {
+    border: none;
+    padding: 4px 0;
+  }
+}
+
+/* Contenedor para alinear el campo de direccion con el boton de vista previa */
+.fila-direccion {
+  display: flex;
+  gap: 8px;
+}
+
+.fila-direccion input {
+  flex: 1;
+}
+
+/* Marco adaptable para la vista previa de Google Maps */
+.marco-mapa {
+  width: 100%;
+  height: 220px;
+  border: 1px solid #cccccc;
+  border-radius: 4px;
+  margin-top: 8px;
+}
+
+/* Contenedor de acciones del lado derecho en la barra superior */
+.acciones-barra-superior {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  position: relative;
+}
+
+/* Boton de notificaciones con insignia numerica */
+.boton-notificaciones {
+  background-color: #f39c12;
+  color: #ffffff;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.boton-notificaciones:hover {
+  background-color: #d68910;
+}
+
+/* Panel desplegable que muestra los recordatorios de citas proximas */
+.panel-notificaciones {
+  position: absolute;
+  top: 44px;
+  right: 0;
+  width: 310px;
+  background-color: #ffffff;
+  color: #333333;
+  border: 1px solid #dddddd;
+  border-radius: 6px;
+  padding: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  z-index: 1000;
+}
+
+.panel-notificaciones h4 {
+  margin: 0 0 8px 0;
+  color: #2c3e50;
+  border-bottom: 1px solid #eeeeee;
+  padding-bottom: 6px;
+}
+
+.item-notificacion {
+  background-color: #fff8e7;
+  border-left: 4px solid #f39c12;
+  padding: 8px;
+  margin-bottom: 8px;
+  border-radius: 4px;
+  font-size: 13px;
+}
+
+.item-notificacion:last-child {
+  margin-bottom: 0;
+}

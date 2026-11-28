@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Servicios - Sistema de reservas</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <!-- Contenedor donde se inyecta la barra superior compartida -->
+  <header id="barra-superior"></header>
+
+  <div class="contenedor-principal">
+    <h1>Servicios del negocio</h1>
+
+    <!-- Contenedor para alertas generales de la vista -->
+    <div id="mensaje-servicios"></div>
+
+    <!-- Formulario visible unicamente para usuarios con rol NEGOCIO -->
+    <div id="seccion-agregar-servicio" class="tarjeta oculto">
+      <h2>Agregar nuevo servicio</h2>
+      <form id="formulario-agregar-servicio">
+        <div class="grupo-formulario">
+          <label for="nombre-servicio">Nombre del servicio</label>
+          <input type="text" id="nombre-servicio" name="nombre-servicio" required>
+        </div>
+        <div class="grupo-formulario">
+          <label for="duracion-servicio">Duracion (minutos)</label>
+          <input type="number" id="duracion-servicio" name="duracion-servicio" min="1" required>
+        </div>
+        <div class="grupo-formulario">
+          <label for="precio-servicio">Precio (COP)</label>
+          <input type="text" id="precio-servicio" name="precio-servicio" inputmode="numeric" placeholder="Ejemplo 60000" required>
+        </div>
+        <button type="submit">Agregar servicio</button>
+      </form>
+    </div>
+
+    <!-- Listado dinamico de servicios disponibles -->
+    <div class="tarjeta">
+      <h2>Lista de servicios</h2>
+      <div id="contenedor-lista-servicios"></div>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/servicios.js"></script>
+</body>
+</html>

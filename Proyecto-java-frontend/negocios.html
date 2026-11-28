@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Negocios - Sistema de reservas</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <!-- Contenedor donde se inyecta la barra superior compartida -->
+  <header id="barra-superior"></header>
+
+  <div class="contenedor-principal">
+    <h1>Negocios</h1>
+
+    <!-- Contenedor para alertas generales de la vista -->
+    <div id="mensaje-negocios"></div>
+
+    <!-- Formulario visible unicamente para usuarios con rol NEGOCIO -->
+    <div id="seccion-crear-negocio" class="tarjeta oculto">
+      <h2>Crear nuevo negocio</h2>
+      <form id="formulario-crear-negocio">
+        <div class="grupo-formulario">
+          <label for="nombre-negocio">Nombre</label>
+          <input type="text" id="nombre-negocio" name="nombre-negocio" required>
+        </div>
+        <div class="grupo-formulario">
+          <label for="categoria-negocio">Categoria</label>
+          <select id="categoria-negocio" name="categoria-negocio" required>
+            <option value="">Selecciona una categoria</option>
+            <option value="Barberia">Barberia</option>
+            <option value="Salon de belleza">Salon de belleza</option>
+            <option value="Spa y bienestar">Spa y bienestar</option>
+            <option value="Consultorio medico">Consultorio medico</option>
+            <option value="Odontologia">Odontologia</option>
+            <option value="Veterinaria">Veterinaria</option>
+            <option value="Taller automotriz">Taller automotriz</option>
+            <option value="Gimnasio y entrenamiento">Gimnasio y entrenamiento</option>
+            <option value="Otro">Otro</option>
+          </select>
+        </div>
+        <div class="grupo-formulario">
+          <label for="direccion-negocio">Direccion</label>
+          <div class="fila-direccion">
+            <input type="text" id="direccion-negocio" name="direccion-negocio" placeholder="Ejemplo Calle 36 15 32 Bucaramanga" required>
+            <button type="button" id="boton-ver-mapa" class="boton-secundario">Ubicar en mapa</button>
+          </div>
+          <!-- Vista previa dinamica de Google Maps centrada inicialmente en Bucaramanga -->
+          <iframe
+            id="visor-mapa-negocio"
+            class="marco-mapa"
+            src="https://maps.google.com/maps?q=Bucaramanga%20Santander&t=&z=14&ie=UTF8&iwloc=&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+        <div class="grupo-formulario">
+          <label for="descripcion-negocio">Descripcion</label>
+          <textarea id="descripcion-negocio" name="descripcion-negocio" required></textarea>
+        </div>
+        <button type="submit">Crear negocio</button>
+      </form>
+    </div>
+
+    <!-- Listado dinamico de establecimientos -->
+    <div class="tarjeta">
+      <h2 id="titulo-lista-negocios">Lista de negocios</h2>
+      <div id="contenedor-lista-negocios"></div>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/negocios.js"></script>
+</body>
+</html>

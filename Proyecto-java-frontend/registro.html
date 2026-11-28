@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registro - Sistema de reservas</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <div class="contenedor-acceso">
+    <div class="tarjeta">
+      <h1>Crear cuenta</h1>
+      <p>Completa el formulario para registrarte como cliente o dueno de negocio</p>
+
+      <!-- Contenedor para mostrar notificaciones de registro -->
+      <div id="mensaje-registro"></div>
+
+      <form id="formulario-registro">
+        <div class="grupo-formulario">
+          <label for="nombre-completo">Nombre completo</label>
+          <input type="text" id="nombre-completo" name="nombre-completo" required>
+        </div>
+
+        <div class="grupo-formulario">
+          <label for="correo-electronico">Correo electronico</label>
+          <input type="email" id="correo-electronico" name="correo-electronico" required>
+        </div>
+
+        <div class="grupo-formulario">
+          <label for="contrasena">Contrasena</label>
+          <input type="password" id="contrasena" name="contrasena" required>
+        </div>
+
+        <div class="grupo-formulario">
+          <label for="rol-usuario">Tipo de cuenta</label>
+          <select id="rol-usuario" name="rol-usuario" required>
+            <option value="CLIENTE">Cliente</option>
+            <option value="NEGOCIO">Dueno de negocio</option>
+          </select>
+        </div>
+
+        <button type="submit">Registrarse</button>
+      </form>
+
+      <a class="enlace-simple" href="login.html">Ya tienes cuenta Inicia sesion</a>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/registro.js"></script>
+</body>
+</html>

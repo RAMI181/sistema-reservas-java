@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reservas - Sistema de reservas</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <!-- Contenedor donde se inyecta la barra superior compartida -->
+  <header id="barra-superior"></header>
+
+  <div class="contenedor-principal">
+    <h1>Reservas</h1>
+
+    <!-- Contenedor para alertas generales de la vista -->
+    <div id="mensaje-reservas"></div>
+
+    <!-- Selector visible unicamente para duenos de negocio -->
+    <div id="seccion-selector-negocio" class="tarjeta oculto">
+      <h2>Reservas por negocio</h2>
+      <div class="grupo-formulario">
+        <label for="selector-negocio">Selecciona un negocio</label>
+        <select id="selector-negocio"></select>
+      </div>
+    </div>
+
+    <!-- Tabla dinamica con el historial y acciones de reservas -->
+    <div class="tarjeta">
+      <h2 id="titulo-tabla-reservas">Listado de reservas</h2>
+      <div id="contenedor-tabla-reservas"></div>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/reservas.js"></script>
+</body>
+</html>
